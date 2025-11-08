@@ -29,10 +29,17 @@ const app = express();
 
 // Middleware
 app.use(cors({
-  origin: ['http://localhost:3000', 'http://localhost:3001'],
+  origin: [
+    'https://task-collaboration-frontend.onrender.com',  // ✅ your deployed frontend
+    'http://localhost:3000',                             // keep for local testing
+    'http://localhost:3001'
+  ],
   credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
   exposedHeaders: ['Content-Disposition']
 }));
+
 app.use(helmet({
   crossOriginResourcePolicy: { policy: "cross-origin" },
   contentSecurityPolicy: false
@@ -64,10 +71,15 @@ const PORT = process.env.PORT || 4000;
 const httpServer = createServer(app);
 const io = new Server(httpServer, {
   cors: {
-    origin: ['http://localhost:3000', 'http://localhost:3001'],
+    origin: [
+      'https://task-collaboration-frontend.onrender.com',
+      'http://localhost:3000',
+      'http://localhost:3001'
+    ],
     credentials: true,
   },
 });
+
 
 // Make io accessible in routes
 app.set('io', io);
