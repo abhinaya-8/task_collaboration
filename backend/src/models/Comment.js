@@ -1,0 +1,14 @@
+import mongoose from 'mongoose';
+
+const commentSchema = new mongoose.Schema(
+  {
+    task: { type: mongoose.Schema.Types.ObjectId, ref: 'Task', required: true, index: true },
+    author: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true },
+    text: { type: String, required: true },
+    visibility: { type: String, enum: ['public', 'private'], default: 'public' },
+    recipients: [{ type: mongoose.Schema.Types.ObjectId, ref: 'User' }],
+  },
+  { timestamps: true }
+);
+
+export const Comment = mongoose.model('Comment', commentSchema);
