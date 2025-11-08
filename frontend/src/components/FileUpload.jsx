@@ -7,7 +7,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import axios from 'axios';
 import { toast } from 'sonner';
 
-const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000';
+const API_URL = process.env.REACT_APP_BACKEND_URL || 'https://task-collaboration-backend.onrender.com';
 
 const FileUpload = ({ taskId, onUploadComplete, existingFiles = [], canUpload = false }) => {
   const [files, setFiles] = useState([]);
