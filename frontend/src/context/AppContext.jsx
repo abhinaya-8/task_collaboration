@@ -22,7 +22,7 @@ export const AppProvider = ({ children }) => {
   const [hydrationAttempted, setHydrationAttempted] = useState(false);
   const [userPreferences, setUserPreferences] = useState({});
   const [selectedRole, setSelectedRoleState] = useState(() => sessionStorage.getItem('selectedRole'));
-  const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:4000';
+  const API_URL = process.env.REACT_APP_BACKEND_URL || 'https://task-collaboration-backend.onrender.com';
   const socketRef = useRef(null);
   const activityTimerRef = useRef(null);
 
